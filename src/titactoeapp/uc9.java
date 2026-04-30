@@ -1,51 +1,62 @@
 package titactoeapp;
 
-public  class uc9;
+public class uc9 {
 
-static boolean checkWin(char symbol) {
+    static char[][] board = new char[3][3];
 
-    char[][] board;
-	// Check rows
-    for (int i = 0; i < 3; i++) {
-        if (board[i][0] == symbol &&
-            board[i][1] == symbol &&
-            board[i][2] == symbol) {
-            return true;
+    public static void main(String[] args) {
+        board[0][0] = 'X';
+        board[0][1] = 'X';
+        board[0][2] = 'X';
+
+        char currentPlayer = 'X';
+
+        if (checkWin(currentPlayer)) {
+            printBoard();
+            System.out.println(currentPlayer + " wins!");
         }
     }
 
-    // Check columns
-    for (int i = 0; i < 3; i++) {
-        if (board[0][i] == symbol &&
-            board[1][i] == symbol &&
-            board[2][i] == symbol) {
+    static boolean checkWin(char symbol) {
+
+        for (int i = 0; i < 3; i++) {
+            if (board[i][0] == symbol &&
+                board[i][1] == symbol &&
+                board[i][2] == symbol) {
+                return true;
+            }
+        }
+
+        for (int i = 0; i < 3; i++) {
+            if (board[0][i] == symbol &&
+                board[1][i] == symbol &&
+                board[2][i] == symbol) {
+                return true;
+            }
+        }
+
+        if (board[0][0] == symbol &&
+            board[1][1] == symbol &&
+            board[2][2] == symbol) {
             return true;
         }
+
+        if (board[0][2] == symbol &&
+            board[1][1] == symbol &&
+            board[2][0] == symbol) {
+            return true;
+        }
+
+        return false;
     }
 
-    // Check diagonals
-    if (board[0][0] == symbol &&
-        board[1][1] == symbol &&
-        board[2][2] == symbol) {
-        return true;
+    private static void printBoard() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                char val = (board[i][j] == '\0') ? '-' : board[i][j];
+                System.out.print(val + " ");
+            }
+            System.out.println();
+        }
     }
-
-    if (board[0][2] == symbol &&
-        board[1][1] == symbol &&
-        board[2][0] == symbol) {
-        return true;
-    }
-    char currentPlayer;
-	if (checkWin(currentPlayer)) {
-        printBoard();
-        System.out.println(currentPlayer + " wins!");
-        break;
-    }
-
-    return false;
-}
-
-private static void printBoard() {
-	// TODO Auto-generated method stub
-	
 }
